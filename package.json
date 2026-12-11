@@ -5,9 +5,6 @@
   "description": "P2P multiplayer snake game for mobile, built on Pear for Mobile",
   "upgrade": "pear://wx7g7ju1i3kdtkoz67bnn6ihmz978kdr5ttas4fwfnwpbphaw4by",
   "main": "index.ts",
-  "metrics": {
-    "token": ""
-  },
   "imports": {
     "pear-runtime": {
       "ios": "pear-mobile",

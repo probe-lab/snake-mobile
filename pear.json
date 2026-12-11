@@ -12,5 +12,8 @@
     ],
     "namespace": "holepunchto/snake-mobile",
     "quorum": 3
+  },
+  "metrics": {
+    "token": ""
   }
 }
