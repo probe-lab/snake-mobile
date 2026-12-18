@@ -75,15 +75,13 @@ In development (`npm run ios` / `npm run android`) the app passes `__DEV__` to t
 
 ## Metrics
 
-[pear-metrics](https://github.com/probe-lab/pear-metrics) samples the game swarm, the updater swarm and the worker's event loop. It is off until you switch on **Collect network metrics**. The choice is saved, so it stays on after a restart until you switch it off. Once a minute it stores a sample, sealed so that only the collector can read it, and sends it to the blind peers in the app token. The sample is also logged to the Metro console.
+[pear-metrics](https://github.com/probe-lab/pear-metrics) samples the game swarm, the updater swarm and the worker's event loop. It is off until you switch on **Collect network metrics**. The choice is saved, so it stays on after a restart until you switch it off. Once a minute it stores a sample, sealed so that only the collector can read it, and sends it to the blind peers in the metrics token. The sample is also logged to the Metro console.
 
-Metrics need the app token from `pear-metrics-collector --init` in `metrics.token` in `pear.json`. Without a token the switch is not shown. Run `npm run bundle:bare` after you change the token.
+Metrics need a metrics token in `metrics.token` in `pear.json`. Run `pear-metrics-collector init` in this folder to make the keys and write the token there. Without a token the switch is not shown. Run `npm run bundle:bare` after you change the token.
 
 Switching metrics off deletes the samples that are stored on this device. Closing the app keeps them.
 
 The samples go over the DHT node of the updater swarm, so the sending does not show in the game swarm's numbers. Each sample says which node sends. The blind peers must be reachable on the public DHT.
-
-During development, `pear-metrics` is a local link: clone it next to this folder and run `npm install` in it.
 
 ## Releases
 

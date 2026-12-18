@@ -32,7 +32,7 @@ import { restartAfterUpdate } from './restart'
 import { loadMetricsOptIn, saveMetricsOptIn } from './metrics-opt-in'
 
 const appName = productName ?? name
-// Without an app token the worker has no metrics to switch on (see workers/main.js)
+// Without a metrics token the worker has no metrics to switch on (see workers/main.js)
 const hasMetrics = Boolean(metrics?.token)
 const canReloadUpdate = typeof globalThis.expo?.reloadAppAsync === 'function'
 
